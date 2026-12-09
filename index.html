@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Ilya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0b0a0d;
+      --bg-card: #15121a;
+      --bg-elevated: #1d1824;
+      --bone: #ebe6df;
+      --bone-muted: #9e968c;
+      --burgundy: #6b1d3a;
+      --burgundy-bright: #9e2a55;
+      --violet: #8a3ffc;
+      --line-soft: rgba(235, 230, 223, 0.12);
+      --line-strong: rgba(235, 230, 223, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--bone);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(107, 29, 58, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 86% 90%, rgba(138, 63, 252, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #0b0a0d 0%, #110e16 100%);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .font-tattoo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .tattoo-card {
+      background: linear-gradient(165deg, rgba(21, 18, 26, 0.97) 0%, rgba(14, 12, 18, 0.99) 100%);
+      border: 1px solid var(--line-soft);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(235, 230, 223, 0.03);
+    }
+
+    .tattoo-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: rgba(11, 10, 13, 0.92);
+    }
+
+    .tattoo-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 230, 223, 0.22), rgba(158, 42, 85, 0.78), rgba(235, 230, 223, 0.22), transparent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy) 0%, #4b1d5e 100%);
+      border: 1px solid rgba(235, 230, 223, 0.34);
+      color: var(--bone);
+      box-shadow: 0 10px 28px rgba(107, 29, 58, 0.44);
+      transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+      box-shadow: 0 14px 34px rgba(107, 29, 58, 0.58);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-option {
+      background: rgba(235, 230, 223, 0.03);
+      border: 1px solid var(--line-soft);
+      color: var(--bone);
+      transition: all 0.18s ease;
+    }
+
+    .btn-option:hover:not(:disabled) {
+      background: rgba(107, 29, 58, 0.24);
+      border-color: var(--burgundy-bright);
+      transform: translateX(3px);
+    }
+
+    .btn-option.correct {
+      background: rgba(138, 63, 252, 0.24);
+      border-color: var(--violet);
+      box-shadow: 0 0 22px rgba(138, 63, 252, 0.28);
+    }
+
+    .btn-option.wrong {
+      background: rgba(107, 29, 58, 0.38);
+      border-color: var(--burgundy-bright);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shake-item {
+      animation: shakeAnim 0.28s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#6b1d3a] selection:text-[#ebe6df]">
+  <div class="grain-overlay"></div>
+
+  <!-- Top HUD Header Bar -->
+  <header id="topHud" class="sticky top-0 z-40 backdrop-blur-md bg-[#0b0a0d]/90 border-b border-[#ebe6df]/10">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="hudHomeBtn" type="button" class="text-xs uppercase tracking-[0.2em] text-[#9e968c] hover:text-[#ebe6df] transition flex items-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5 text-[#9e2a55]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
+          </svg>
+          <span class="hidden sm:inline">HBD Ilya</span>
+        </button>
+        <span class="text-[#ebe6df]/20">/</span>
+        <span id="hudChapterTitle" class="text-xs sm:text-sm font-medium text-[#ebe6df] truncate">
+          Старт
+        </span>
+      </div>
+
+      <!-- Chapter Progress Dots -->
+      <div id="hudDots" class="hidden md:flex items-center gap-1.5"></div>
+
+      <!-- Karma Points Counter (Max 1100) -->
+      <div class="px-3 py-1.5 rounded-full bg-[#15121a] border border-[#6b1d3a] flex items-center gap-1.5 shrink-0">
+        <span class="text-[11px] uppercase tracking-wider text-[#9e968c]">Карма-пойнты:</span>
+        <span id="hudKarmaCounter" class="text-xs sm:text-sm font-bold text-[#ebe6df] tabular-nums">0 / 1100</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app" class="max-w-4xl mx-auto px-4 py-6 sm:py-10 pb-24 relative z-10"></main>
+
+  <!-- Post-Chapter Bonus Comic Frame Modal -->
+  <div id="bonusModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tattoo-card rounded-3xl max-w-md w-full p-5 sm:p-6 border border-[#6b1d3a] space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-[#8a3ffc] font-semibold">Бонусный кадр</span>
+        <span id="bonusChapterTag" class="text-xs text-[#9e968c]">Глава 1</span>
+      </div>
+
+      <h3 id="bonusHeading" class="font-tattoo text-2xl sm:text-3xl font-bold text-[#ebe6df]">Глава пройдена</h3>
+
+      <div id="bonusImgSlot" class="tattoo-frame rounded-2xl overflow-hidden aspect-[4/3] bg-[#110e16] flex items-center justify-center"></div>
+
+      <p id="bonusCaption" class="text-sm text-[#9e968c] text-center leading-relaxed"></p>
+
+      <button id="bonusNextBtn" type="button" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm tracking-wide">
+        Продолжить
+      </button>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Message Box -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 w-[92%] max-w-md">
+    <div id="toastText" class="px-4 py-3 rounded-xl bg-[#15121a] border border-[#9e2a55] text-sm text-[#ebe6df] shadow-2xl text-center"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ИГРОВОЕ СОСТОЯНИЕ И ЯДРО МЕХАНИК
+    // Блок GAME_DATA для удобного самостоятельного редактирования находится внизу!
+    // =========================================================================
+    const MAX_KARMA = 1100;
+
+    const state = {
+      screen: "welcome", // welcome | level1 | level2 | level3 | level4 | level5 | shop
+      karma: 0,
+      completed: {},
+
+      // Level 1: Beginning
+      l1Stage: 0, // 0 = first question, 1 = M&M's mouth catch
+      l1Answered: false,
+      l1MouthDone: false,
+
+      // Level 2: Podol
+      l2RoofStep: 0, // 0, 1, 2 = roof assault steps; 3 = apartment item hunt
+      l2StepAnswered: false,
+      l2FoundItems: {},
+
+      // Level 3: Distance (Maze)
+      l3MazeDone: false,
+
+      // Level 4: Berlin
+      l4Stage: 0, // 0 = photo chronology, 1 = Kid Cudi question
+      l4PhotoOrder: [],
+      l4SelectedSlot: null,
+      l4ChronoSolved: false,
+      l4CudiAnswered: false,
+
+      // Level 5: Future Plans
+      l5Promises: {},
+      l5WheelSpun: false,
+      l5WheelResult: null,
+
+      // Secret Shop
+      claimedGifts: {}
+    };
+
+    let activeCleanup = null;
+
+    function addKarma(points) {
+      const next = Math.min(MAX_KARMA, Math.max(0, state.karma + points));
+      const actualAdded = next - state.karma;
+      state.karma = next;
+      updateHud();
+      return actualAdded;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function updateHud() {
+      const titleEl = document.getElementById("hudChapterTitle");
+      const counterEl = document.getElementById("hudKarmaCounter");
+      const dotsEl = document.getElementById("hudDots");
+
+      counterEl.textContent = state.karma + " / " + MAX_KARMA;
+
+      const ch = GAME_DATA.chapters.find(c => c.id === state.screen);
+      if (state.screen === "welcome") {
+        titleEl.textContent = "Happy Birthday, Ilya";
+      } else if (ch) {
+        titleEl.textContent = "Глава " + ch.num + " - " + ch.title;
+      } else if (state.screen === "shop") {
+        titleEl.textContent = "Секретный магазин";
+      }
+
+      dotsEl.innerHTML = GAME_DATA.chapters.map(c => {
+        const isDone = !!state.completed[c.id];
+        const isCurrent = state.screen === c.id;
+        let cls = "w-2.5 h-2.5 rounded-full transition ";
+        if (isCurrent) cls += "bg-[#8a3ffc] scale-125 ring-2 ring-[#8a3ffc]/40";
+        else if (isDone) cls += "bg-[#9e2a55]";
+        else cls += "bg-[#ebe6df]/20";
+        return '<span class="' + cls + '" title="' + c.title + '"></span>';
+      }).join("");
+    }
+
+    function navigate(nextScreen) {
+      if (typeof activeCleanup === "function") {
+        activeCleanup();
+        activeCleanup = null;
+      }
+      state.screen = nextScreen;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateHud();
+      render();
+    }
+
+    function triggerBonusFrame(chapterId, nextScreen) {
+      state.completed[chapterId] = true;
+      updateHud();
+
+      const modal = document.getElementById("bonusModal");
+      const ch = GAME_DATA.chapters.find(c => c.id === chapterId);
+      const bonus = GAME_DATA.chapterBonusFrames[chapterId] || { imgSrc: "", caption: "" };
+
+      document.getElementById("bonusChapterTag").textContent = ch ? ("Глава " + ch.num + " - " + ch.title) : "Бонус";
+      document.getElementById("bonusHeading").textContent = ch ? ("Глава " + ch.num + " пройдена") : "Глава пройдена";
+      document.getElementById("bonusCaption").textContent = bonus.caption || "";
+
+      const slot = document.getElementById("bonusImgSlot");
+      if (bonus.imgSrc) {
+        slot.innerHTML =
+          '<img src="' + bonus.imgSrc + '" alt="Бонусный кадр" class="w-full h-full object-cover" ' +
+          'onerror="this.parentElement.innerHTML=\'<div class=\\\'p-6 text-center space-y-2\\\'><div class=\\\'font-tattoo text-2xl text-[#ebe6df]\\\'>Слот бонусного кадра</div><p class=\\\'text-xs text-[#9e968c]\\\'>Положи файл <b>' + bonus.imgSrc + '</b> рядом с index.html</p></div>\'" />';
+      } else {
+        slot.innerHTML =
+          '<div class="p-6 text-center space-y-2">' +
+            '<div class="w-11 h-11 mx-auto rounded-full border border-[#6b1d3a] flex items-center justify-center text-[#9e2a55]">✦</div>' +
+            '<div class="font-tattoo text-2xl text-[#ebe6df]">Место для бонусного кадра</div>' +
+            '<p class="text-xs text-[#9e968c] leading-relaxed">Укажи имя файла в <code>GAME_DATA.chapterBonusFrames.' + chapterId + '.imgSrc</code></p>' +
+          '</div>';
+      }
+
+      modal.classList.remove("hidden");
+      document.getElementById("bonusNextBtn").onclick = () => {
+        modal.classList.add("hidden");
+        navigate(nextScreen);
+      };
+    }
+
+    function renderChapterHeader(chapterId) {
+      const ch = GAME_DATA.chapters.find(c => c.id === chapterId);
+      const sub = (GAME_DATA.chapterSubtitles && GAME_DATA.chapterSubtitles[chapterId]) || "";
+      return (
+        '<div class="mb-6 space-y-2">' +
+          '<div class="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#9e2a55] font-semibold">' +
+            '<span>Глава ' + ch.num + ' из 5</span>' +
+            '<span>-</span>' +
+            '<span class="text-[#8a3ffc]">' + ch.title + '</span>' +
+          '</div>' +
+          '<h2 class="font-tattoo text-3xl sm:text-4xl font-bold text-[#ebe6df]">Глава ' + ch.num + ' - ' + ch.title + '</h2>' +
+          '<div class="p-3.5 rounded-xl bg-[#110e16] border border-[#ebe6df]/10 text-sm text-[#ebe6df]/85 leading-relaxed">' +
+            (sub || "Место для описания главы - текст можно вписать в GAME_DATA.chapterSubtitles." + chapterId) +
+          '</div>' +
+          '<div class="tattoo-divider pt-1"></div>' +
+        '</div>'
+      );
+    }
+
+    // =========================================================================
+    // ЭКРАН 0: WELCOME SCREEN
+    // =========================================================================
+    function renderWelcome(app) {
+      const coverSrc = GAME_DATA.welcomeBgSrc || "";
+      app.innerHTML =
+        '<div class="max-w-xl mx-auto tattoo-card rounded-3xl p-6 sm:p-8 text-center space-y-6">' +
+          '<!-- Top Cover Image Slot -->' +
+          '<div class="tattoo-frame rounded-2xl overflow-hidden aspect-[4/3] max-w-md mx-auto flex items-center justify-center bg-[#110e16] shadow-2xl">' +
+            (coverSrc
+              ? '<img src="' + coverSrc + '" alt="Happy Birthday, Ilya" class="w-full h-full object-cover" ' +
+                'onerror="this.parentElement.innerHTML=\'<div class=\\\'p-6 text-center space-y-2\\\'><div class=\\\'w-11 h-11 mx-auto rounded-full border border-[#6b1d3a] flex items-center justify-center text-[#9e2a55]\\\'>✦</div><div class=\\\'font-tattoo text-2xl text-[#ebe6df]\\\'>Обложка истории</div><p class=\\\'text-xs text-[#9e968c]\\\'>Положи файл <b>' + coverSrc + '</b> рядом с index.html</p></div>\'" />'
+              : '<div class="p-6 text-center space-y-2">' +
+                  '<div class="w-11 h-11 mx-auto rounded-full border border-[#6b1d3a] flex items-center justify-center text-[#9e2a55]">✦</div>' +
+                  '<div class="font-tattoo text-2xl text-[#ebe6df]">Слот для главной картинки</div>' +
+                  '<p class="text-xs text-[#9e968c]">Укажи путь к фото в <code>GAME_DATA.welcomeBgSrc</code></p>' +
+                '</div>') +
+          '</div>' +
+
+          '<div class="space-y-2">' +
+            '<h1 class="font-tattoo text-4xl sm:text-5xl font-bold tracking-tight text-[#ebe6df]">Happy Birthday, Ilya</h1>' +
+            '<div class="tattoo-divider max-w-xs mx-auto"></div>' +
+          '</div>' +
+
+          '<!-- 5 Chapters List -->' +
+          '<div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-left sm:text-center">' +
+            GAME_DATA.chapters.map(c =>
+              '<div class="px-3 py-2.5 rounded-xl bg-[#110e16] border border-[#ebe6df]/10">' +
+                '<div class="text-[11px] uppercase tracking-wider text-[#9e2a55] font-semibold">0' + c.num + '</div>' +
+                '<div class="text-xs sm:text-sm font-medium text-[#ebe6df] truncate">' + c.title + '</div>' +
+              '</div>'
+            ).join("") +
+          '</div>' +
+
+          '<p class="text-sm sm:text-base text-[#9e968c] leading-relaxed max-w-md mx-auto">' +
+            'Проходи испытания, собирай карма-пойнты и в финале обменяй их на призы в секретном магазине.' +
+          '</p>' +
+
+          '<button id="startGameBtn" type="button" class="btn-primary w-full py-4 rounded-2xl font-semibold text-base tracking-wide">' +
+            'Начать игру' +
+          '</button>' +
+        '</div>';
+
+      document.getElementById("startGameBtn").onclick = () => navigate("level1");
+    }
+
+    // =========================================================================
+    // ГЛАВА 1: BEGINNING (Первый вопрос + ловля M&M\'s ртом)
+    // =========================================================================
+    function renderLevel1(app) {
+      if (state.l1Stage === 0) {
+        const q = GAME_DATA.level1Question;
+        app.innerHTML =
+          '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+            renderChapterHeader("level1") +
+            '<div class="space-y-5">' +
+              '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">Испытание 1 из 2</div>' +
+              '<h3 class="text-lg sm:text-xl font-semibold text-[#ebe6df]">' + q.prompt + '</h3>' +
+
+              '<div id="l1Opts" class="space-y-2.5">' +
+                q.options.map((opt, idx) =>
+                  '<button type="button" data-idx="' + idx + '" class="btn-option w-full text-left px-4 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-between gap-3">' +
+                    '<span>' + opt.text + '</span>' +
+                    '<span class="text-xs text-[#9e968c] shrink-0">0' + (idx + 1) + '</span>' +
+                  '</button>'
+                ).join("") +
+              '</div>' +
+
+              '<div id="l1Feedback" class="hidden p-4 rounded-xl bg-[#110e16] border border-[#6b1d3a] text-sm text-[#ebe6df]"></div>' +
+
+              '<button id="l1ToMouthBtn" type="button" class="hidden btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                'Перейти к мини-игре' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        const buttons = app.querySelectorAll("#l1Opts button");
+        buttons.forEach(btn => {
+          btn.onclick = () => {
+            if (state.l1Answered) return;
+            state.l1Answered = true;
+            const idx = Number(btn.getAttribute("data-idx"));
+            const picked = q.options[idx];
+
+            buttons.forEach((b, i) => {
+              b.disabled = true;
+              if (q.options[i].correct) b.classList.add("correct");
+              else if (i === idx) b.classList.add("wrong");
+            });
+
+            const fb = document.getElementById("l1Feedback");
+            fb.classList.remove("hidden");
+            if (picked.correct) {
+              const added = addKarma(110);
+              fb.textContent = "Точно в цель! Сразу без лишних прелюдий (+" + added + " КП)";
+            } else {
+              const added = addKarma(40);
+              fb.textContent = "Не совсем - самый первый вопрос был: «Сколько сексуальных партнёров у тебя было?» (+" + added + " КП)";
+            }
+            document.getElementById("l1ToMouthBtn").classList.remove("hidden");
+          };
+        });
+
+        document.getElementById("l1ToMouthBtn").onclick = () => {
+          state.l1Stage = 1;
+          renderLevel1(app);
+        };
+        return;
+      }
+
+      // Stage 2: Catch M&M's with an open mouth
+      app.innerHTML =
+        '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+          renderChapterHeader("level1") +
+          '<div class="space-y-4">' +
+            '<div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#110e16] border border-[#ebe6df]/15">' +
+              '<div class="text-xs sm:text-sm text-[#9e968c]">Поймай M&amp;M\'s - двигай рот влево и вправо (пальцем, мышкой или стрелками)</div>' +
+              '<div class="flex items-center gap-3 shrink-0">' +
+                '<span id="mmTimer" class="text-sm font-bold text-[#9e2a55] tabular-nums">15.0с</span>' +
+                '<span id="mmScore" class="text-sm font-bold text-[#8a3ffc] tabular-nums">0 шт.</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div id="mmWrap" class="tattoo-frame rounded-2xl overflow-hidden relative h-[340px] sm:h-[380px] touch-none select-none">' +
+              '<canvas id="mmCanvas" class="block w-full h-full"></canvas>' +
+              '<div id="mmStartOverlay" class="absolute inset-0 bg-[#0b0a0d]/85 flex flex-col items-center justify-center p-6 text-center space-y-4">' +
+                '<div class="font-tattoo text-3xl font-bold text-[#ebe6df]">Поймай M&amp;M\'s</div>' +
+                '<p class="text-sm text-[#9e968c] max-w-xs">Лови падающие разноцветные драже прямо ртом, пока не закончилось время!</p>' +
+                '<button id="mmStartBtn" type="button" class="btn-primary px-8 py-3.5 rounded-xl font-semibold text-sm">Начать ловлю</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div id="mmDoneBox" class="hidden p-4 rounded-2xl bg-[#110e16] border border-[#8a3ffc]/60 text-center space-y-3">' +
+              '<p class="font-tattoo text-xl sm:text-2xl italic text-[#ebe6df]">Время кончилось, а хочется ещё. Как ты говорил, нам всегда будет мало.</p>' +
+              '<p id="mmBonusInfo" class="text-xs sm:text-sm text-[#9e968c]"></p>' +
+              '<button id="l1CompleteBtn" type="button" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                'Завершить главу 1' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const wrap = document.getElementById("mmWrap");
+      const canvas = document.getElementById("mmCanvas");
+      const ctx = canvas.getContext("2d");
+      const timerEl = document.getElementById("mmTimer");
+      const scoreEl = document.getElementById("mmScore");
+      const overlay = document.getElementById("mmStartOverlay");
+      const doneBox = document.getElementById("mmDoneBox");
+
+      let animId = null;
+      let running = false;
+      let w = 320;
+      let h = 360;
+      let mouthX = 160;
+      const mouthW = 74;
+      const mouthH = 42;
+      let candies = [];
+      let caught = 0;
+      let startTime = 0;
+      let lastSpawn = 0;
+      let chompTimer = 0;
+      const keys = { left: false, right: false };
+      const gameDuration = 15000;
+      const mmColors = ["#e63946", "#f4a261", "#e9c46a", "#2a9d8f", "#3a86ff", "#8a3ffc"];
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        w = Math.max(260, rect.width);
+        h = Math.max(260, rect.height);
+        canvas.width = w;
+        canvas.height = h;
+        mouthX = Math.min(Math.max(mouthW / 2 + 8, mouthX), w - mouthW / 2 - 8);
+        draw();
+      }
+
+      function drawMouth(cx, cy, openRatio) {
+        const rx = mouthW / 2;
+        const ry = (mouthH / 2) * (0.55 + 0.45 * openRatio);
+
+        ctx.save();
+        // Dark throat interior
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 0.84, ry * 0.82, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#1b060d";
+        ctx.fill();
+
+        // Tongue
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + ry * 0.35, rx * 0.48, ry * 0.42, 0, Math.PI, Math.PI * 2);
+        ctx.fillStyle = "#b83b64";
+        ctx.fill();
+
+        // Upper teeth row
+        ctx.fillStyle = "#ebe6df";
+        const teethW = rx * 0.9;
+        ctx.fillRect(cx - teethW / 2, cy - ry * 0.72, teethW, Math.max(4, ry * 0.28));
+
+        // Lips outline (burgundy tattoo style)
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#9e2a55";
+        ctx.stroke();
+
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#ebe6df";
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle tattoo crosshairs background
+        ctx.strokeStyle = "rgba(235, 230, 223, 0.04)";
+        ctx.lineWidth = 1;
+        for (let x = 44; x < w; x += 44) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+
+        // Falling M&M's
+        candies.forEach(c => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = c.color;
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 11px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("m", c.x, c.y + 0.5);
+          ctx.restore();
+        });
+
+        const openRatio = chompTimer > 0 ? 0.25 : 1;
+        drawMouth(mouthX, h - 38, openRatio);
+      }
+
+      function setXFromClient(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        mouthX = Math.min(Math.max(mouthW / 2 + 8, x), w - mouthW / 2 - 8);
+      }
+
+      const onMouseMove = e => setXFromClient(e.clientX);
+      const onTouchMove = e => {
+        if (e.touches && e.touches[0]) setXFromClient(e.touches[0].clientX);
+      };
+      const onKeyDown = e => {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+      };
+      const onKeyUp = e => {
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+        if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+      };
+
+      canvas.addEventListener("mousemove", onMouseMove);
+      canvas.addEventListener("touchstart", onTouchMove, { passive: true });
+      canvas.addEventListener("touchmove", onTouchMove, { passive: true });
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+      window.addEventListener("resize", resize);
+
+      activeCleanup = () => {
+        running = false;
+        if (animId) cancelAnimationFrame(animId);
+        canvas.removeEventListener("mousemove", onMouseMove);
+        canvas.removeEventListener("touchstart", onTouchMove);
+        canvas.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keyup", onKeyUp);
+        window.removeEventListener("resize", resize);
+      };
+
+      function tick(now) {
+        if (!running) return;
+        const elapsed = now - startTime;
+        const remain = Math.max(0, (gameDuration - elapsed) / 1000);
+        timerEl.textContent = remain.toFixed(1) + "с";
+
+        if (keys.left) mouthX -= 7;
+        if (keys.right) mouthX += 7;
+        mouthX = Math.min(Math.max(mouthW / 2 + 8, mouthX), w - mouthW / 2 - 8);
+
+        if (chompTimer > 0) chompTimer -= 1;
+
+        if (now - lastSpawn > 310) {
+          lastSpawn = now;
+          candies.push({
+            x: 22 + Math.random() * (w - 44),
+            y: -14,
+            r: 12,
+            vy: 3.2 + Math.random() * 2.1,
+            color: mmColors[Math.floor(Math.random() * mmColors.length)]
+          });
+        }
+
+        const mouthY = h - 38;
+        for (let i = candies.length - 1; i >= 0; i--) {
+          const c = candies[i];
+          c.y += c.vy;
+
+          if (Math.abs(c.x - mouthX) <= mouthW * 0.48 && Math.abs(c.y - mouthY) <= mouthH * 0.55) {
+            candies.splice(i, 1);
+            caught += 1;
+            chompTimer = 6;
+            scoreEl.textContent = caught + " шт.";
+          } else if (c.y - c.r > h) {
+            candies.splice(i, 1);
+          }
+        }
+
+        draw();
+
+        if (elapsed >= gameDuration) {
+          running = false;
+          state.l1MouthDone = true;
+          const reward = Math.min(180, Math.max(100, caught * 8));
+          const added = addKarma(reward);
+          document.getElementById("mmBonusInfo").textContent = "Поймано " + caught + " шт. - начислено +" + added + " КП";
+          doneBox.classList.remove("hidden");
+          return;
+        }
+
+        animId = requestAnimationFrame(tick);
+      }
+
+      resize();
+
+      document.getElementById("mmStartBtn").onclick = () => {
+        overlay.classList.add("hidden");
+        doneBox.classList.add("hidden");
+        candies = [];
+        caught = 0;
+        scoreEl.textContent = "0 шт.";
+        running = true;
+        startTime = performance.now();
+        lastSpawn = 0;
+        animId = requestAnimationFrame(tick);
+      };
+
+      document.getElementById("l1CompleteBtn").onclick = () => triggerBonusFrame("level1", "level2");
+    }
+
+    // =========================================================================
+    // ГЛАВА 2: PODOL (Штурм крыши из 3 шагов + поиск 6 предметов БЕЗ подписей)
+    // =========================================================================
+    function renderLevel2(app) {
+      const roofSteps = GAME_DATA.level2RoofSteps;
+
+      if (state.l2RoofStep < roofSteps.length) {
+        const step = roofSteps[state.l2RoofStep];
+        app.innerHTML =
+          '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+            renderChapterHeader("level2") +
+            '<div class="space-y-5">' +
+              '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">' +
+                'Штурм крыши - Шаг ' + (state.l2RoofStep + 1) + ' из ' + roofSteps.length +
+              '</div>' +
+
+              '<h3 class="text-lg sm:text-xl font-semibold text-[#ebe6df]">' + step.prompt + '</h3>' +
+
+              '<div id="roofOpts" class="space-y-2.5">' +
+                step.options.map((opt, idx) =>
+                  '<button type="button" data-idx="' + idx + '" class="btn-option w-full text-left px-4 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-between gap-3">' +
+                    '<span>' + opt.text + '</span>' +
+                    '<span class="text-xs text-[#9e968c] shrink-0">0' + (idx + 1) + '</span>' +
+                  '</button>'
+                ).join("") +
+              '</div>' +
+
+              '<div id="roofFeedback" class="hidden p-4 rounded-xl bg-[#110e16] border border-[#6b1d3a] text-sm text-[#ebe6df]"></div>' +
+
+              '<button id="roofNextBtn" type="button" class="hidden btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                (state.l2RoofStep < roofSteps.length - 1 ? "Дальше" : "Перейти к квартире") +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        const btns = app.querySelectorAll("#roofOpts button");
+        btns.forEach(btn => {
+          btn.onclick = () => {
+            if (state.l2StepAnswered) return;
+            state.l2StepAnswered = true;
+            const idx = Number(btn.getAttribute("data-idx"));
+            const chosen = step.options[idx];
+
+            btns.forEach((b, i) => {
+              b.disabled = true;
+              if (step.options[i].correct) b.classList.add("correct");
+              else if (i === idx) b.classList.add("wrong");
+            });
+
+            const fb = document.getElementById("roofFeedback");
+            fb.classList.remove("hidden");
+            if (chosen.correct) {
+              const added = addKarma(60);
+              fb.textContent = step.correctNote + " (+" + added + " КП)";
+            } else {
+              const added = addKarma(20);
+              fb.textContent = step.wrongNote + " (+" + added + " КП)";
+            }
+            document.getElementById("roofNextBtn").classList.remove("hidden");
+          };
+        });
+
+        document.getElementById("roofNextBtn").onclick = () => {
+          state.l2StepAnswered = false;
+          state.l2RoofStep += 1;
+          renderLevel2(app);
+        };
+        return;
+      }
+
+      // Step 4: Apartment Item Hunt (6 target items out of 18 icons - NO text labels anywhere!)
+      const items = GAME_DATA.level2Items;
+      const targetItems = items.filter(i => i.target);
+      const foundCount = Object.keys(state.l2FoundItems).length;
+
+      app.innerHTML =
+        '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+          renderChapterHeader("level2") +
+          '<div class="space-y-5">' +
+            '<div class="p-4 rounded-2xl bg-[#110e16] border border-[#6b1d3a]/70 space-y-3">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                '<p class="text-sm sm:text-base font-medium text-[#ebe6df]">' +
+                  'Собери 6 предметов, чтобы сделать наше пребывание в квартире идеальным и ещё сильнее осчастливить свою женщину' +
+                '</p>' +
+                '<span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#6b1d3a]/40 border border-[#9e2a55] text-[#ebe6df] shrink-0 self-start sm:self-auto">' +
+                  foundCount + ' / 6' +
+                '</span>' +
+              '</div>' +
+
+              '<!-- Target Silhouette / Collected Visual Slots (Icons ONLY, zero text labels) -->' +
+              '<div class="grid grid-cols-6 gap-2 pt-1">' +
+                targetItems.map(t => {
+                  const isFound = !!state.l2FoundItems[t.id];
+                  return (
+                    '<div class="aspect-square rounded-xl border flex items-center justify-center p-2 transition ' +
+                      (isFound
+                        ? 'bg-[#8a3ffc]/25 border-[#8a3ffc]'
+                        : 'bg-[#0b0a0d] border-[#ebe6df]/12 opacity-45') + '">' +
+                      getPodolIconSvg(t.icon, isFound) +
+                    '</div>'
+                  );
+                }).join("") +
+              '</div>' +
+            '</div>' +
+
+            '<!-- 18-item Grid (Icons ONLY, zero text labels) -->' +
+            '<div id="podolItemsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">' +
+              items.map(item => {
+                const picked = !!state.l2FoundItems[item.id];
+                return (
+                  '<button type="button" data-id="' + item.id + '" aria-label="Предмет" ' +
+                    'class="aspect-square rounded-2xl border flex items-center justify-center p-3.5 transition ' +
+                    (picked
+                      ? 'bg-[#8a3ffc]/25 border-[#8a3ffc] shadow-[0_0_18px_rgba(138,63,252,0.3)] scale-95'
+                      : 'bg-[#110e16] border-[#ebe6df]/15 hover:border-[#9e2a55] hover:bg-[#6b1d3a]/15') + '">' +
+                    getPodolIconSvg(item.icon, picked) +
+                  '</button>'
+                );
+              }).join("") +
+            '</div>' +
+
+            '<button id="l2DoneBtn" type="button" ' + (foundCount < 6 ? "disabled" : "") + ' class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+              (foundCount < 6 ? ('Осталось найти: ' + (6 - foundCount)) : 'Завершить главу 2') +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      app.querySelectorAll("#podolItemsGrid button").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-id");
+          const item = items.find(x => x.id === id);
+          if (!item || state.l2FoundItems[id]) return;
+
+          if (item.target) {
+            state.l2FoundItems[id] = true;
+            const added = addKarma(25);
+            showToast("Есть! +" + added + " КП");
+            renderLevel2(app);
+          } else {
+            btn.classList.add("shake-item", "border-[#9e2a55]");
+            showToast("Это не пригодится - ищи дальше!");
+            setTimeout(() => btn.classList.remove("shake-item"), 320);
+          }
+        };
+      });
+
+      document.getElementById("l2DoneBtn").onclick = () => {
+        if (Object.keys(state.l2FoundItems).length >= 6) {
+          triggerBonusFrame("level2", "level3");
+        }
+      };
+    }
+
+    function getPodolIconSvg(iconName, active) {
+      const stroke = active ? "#ebe6df" : "#b8afa4";
+      const accent = "#9e2a55";
+      const attrs = 'class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 48 48" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+      const map = {
+        // 6 Target Icons: balance board, book, food, tea, shibari ropes, camera
+        balance: '<svg ' + attrs + '><path d="M6 26c10-5 26-5 36 0" stroke="' + accent + '" stroke-width="2.8"/><circle cx="24" cy="33" r="5"/><path d="M12 38h24"/></svg>',
+        book: '<svg ' + attrs + '><path d="M8 10h12a4 4 0 0 1 4 4v24a3 3 0 0 0-3-3H8V10z"/><path d="M40 10H28a4 4 0 0 0-4 4v24a3 3 0 0 1 3-3h13V10z"/></svg>',
+        food: '<svg ' + attrs + '><path d="M10 26h28a14 14 0 0 1-28 0z"/><path d="M14 21c2-5 18-5 20 0" stroke="' + accent + '"/><path d="M8 26h32"/></svg>',
+        tea: '<svg ' + attrs + '><path d="M10 20h21v10a9 9 0 0 1-9 9h-3a9 9 0 0 1-9-9V20z"/><path d="M31 22h4a4 4 0 0 1 0 8h-4"/><path d="M17 13c0-3 3-3 3-6M24 13c0-3 3-3 3-6" stroke="' + accent + '"/></svg>',
+        shibari: '<svg ' + attrs + '><path d="M12 12c8 8 16 16 24 24M36 12c-8 8-16 16-24 24"/><rect x="17" y="17" width="14" height="14" rx="2" stroke="' + accent + '"/><path d="M24 10v28M10 24h28"/></svg>',
+        camera: '<svg ' + attrs + '><rect x="6" y="15" width="36" height="23" rx="4"/><path d="M16 15l3-5h10l3 5"/><circle cx="24" cy="26.5" r="6.5" stroke="' + accent + '"/></svg>',
+
+        // 12 Distractor Icons
+        hammer: '<svg ' + attrs + '><path d="M14 14h20v7H14z"/><path d="M24 21v19"/></svg>',
+        umbrella: '<svg ' + attrs + '><path d="M8 24a16 16 0 0 1 32 0H8z"/><path d="M24 24v13a3 3 0 0 1-6 0"/></svg>',
+        cactus: '<svg ' + attrs + '><path d="M24 10v28"/><path d="M16 20v6a4 4 0 0 0 4 4h4"/><path d="M32 16v8a4 4 0 0 1-4 4h-4"/><path d="M14 38h20"/></svg>',
+        alarm: '<svg ' + attrs + '><circle cx="24" cy="26" r="13"/><path d="M24 19v7l5 3"/><path d="M10 13l5-4M38 13l-5-4"/></svg>',
+        dumbbell: '<svg ' + attrs + '><path d="M14 24h20"/><rect x="8" y="16" width="6" height="16" rx="2"/><rect x="34" y="16" width="6" height="16" rx="2"/></svg>',
+        scissors: '<svg ' + attrs + '><circle cx="14" cy="34" r="5"/><circle cx="34" cy="34" r="5"/><path d="M18 30L34 10M30 30L14 10"/></svg>',
+        wrench: '<svg ' + attrs + '><path d="M29 11a7 7 0 0 0-8 9L11 30a3 3 0 0 0 4 4l10-10a7 7 0 0 0 9-8l-4 4-3-3 4-4z"/></svg>',
+        tv: '<svg ' + attrs + '><rect x="8" y="16" width="32" height="22" rx="3"/><path d="M16 9l8 7 8-7"/></svg>',
+        broom: '<svg ' + attrs + '><path d="M34 10L18 26"/><path d="M13 24l11 11-9 5-7-7 5-9z"/></svg>',
+        sock: '<svg ' + attrs + '><path d="M18 10h10v16l6 6a4 4 0 0 1-6 6l-10-10V10z"/></svg>',
+        fryingpan: '<svg ' + attrs + '><circle cx="20" cy="24" r="10"/><path d="M28 18l12-8"/></svg>',
+        anchor: '<svg ' + attrs + '><circle cx="24" cy="12" r="3"/><path d="M24 15v23M16 21h16M12 28a12 12 0 0 0 24 0"/></svg>'
+      };
+      return map[iconName] || map.book;
+    }
+
+    // =========================================================================
+    // ГЛАВА 3: DISTANCE (Сложный лабиринт между городами)
+    // =========================================================================
+    function renderLevel3(app) {
+      // 13x13 complex maze: 1 = wall, 0 = path
+      const maze = [
+        [1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,0,0,0,1,0,0,0,0,0,1,0,1],
+        [1,0,1,0,1,0,1,1,1,0,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,0,0,1],
+        [1,0,1,1,1,1,1,0,1,1,1,0,1],
+        [1,0,0,0,0,0,0,0,1,0,0,0,1],
+        [1,1,1,0,1,1,1,1,1,0,1,1,1],
+        [1,0,0,0,1,0,0,0,0,0,1,0,1],
+        [1,0,1,1,1,0,1,1,1,0,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,0,0,1],
+        [1,0,1,0,1,1,1,0,1,1,1,0,1],
+        [1,0,0,0,1,0,0,0,1,0,0,0,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1]
+      ];
+      let px = 1;
+      let py = 1;
+      const gx = 11;
+      const gy = 11;
+
+      app.innerHTML =
+        '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+          renderChapterHeader("level3") +
+          '<div class="space-y-4">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#110e16] border border-[#ebe6df]/15">' +
+              '<p class="text-xs sm:text-sm text-[#9e968c]">Проложи маршрут сквозь расстояния и границы от старта (✦) до точки встречи (♥)</p>' +
+              '<span class="text-xs font-semibold text-[#8a3ffc] shrink-0">Управление: свайп, стрелки или кнопки</span>' +
+            '</div>' +
+
+            '<div id="mazeWrap" class="tattoo-frame rounded-2xl p-3 max-w-[360px] mx-auto aspect-square touch-none select-none">' +
+              '<canvas id="mazeCanvas" class="w-full h-full block rounded-xl"></canvas>' +
+            '</div>' +
+
+            '<!-- On-screen D-Pad for mobile & desktop clicks -->' +
+            '<div class="grid grid-cols-3 gap-2 max-w-[210px] mx-auto pt-1">' +
+              '<div></div>' +
+              '<button type="button" data-dir="up" class="btn-option py-3 rounded-xl font-bold text-base text-center">↑</button>' +
+              '<div></div>' +
+              '<button type="button" data-dir="left" class="btn-option py-3 rounded-xl font-bold text-base text-center">←</button>' +
+              '<button type="button" data-dir="down" class="btn-option py-3 rounded-xl font-bold text-base text-center">↓</button>' +
+              '<button type="button" data-dir="right" class="btn-option py-3 rounded-xl font-bold text-base text-center">→</button>' +
+            '</div>' +
+
+            '<div id="mazeDoneBox" class="' + (state.l3MazeDone ? "" : "hidden") + ' p-4 rounded-2xl bg-[#110e16] border border-[#8a3ffc]/60 text-center space-y-3">' +
+              '<p class="text-sm sm:text-base text-[#ebe6df]">Расстояние преодолено - маршрут проложен!</p>' +
+              '<button id="l3CompleteBtn" type="button" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                'Завершить главу 3' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const canvas = document.getElementById("mazeCanvas");
+      const ctx = canvas.getContext("2d");
+      const rows = maze.length;
+      const cols = maze[0].length;
+      canvas.width = 390;
+      canvas.height = 390;
+      const cell = canvas.width / cols;
+
+      function drawMaze() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const dist = Math.hypot(c - px, r - py);
+            const visible = state.l3MazeDone || dist <= 3.6 || (c === gx && r === gy);
+
+            if (!visible) {
+              ctx.fillStyle = "#09080b";
+              ctx.fillRect(c * cell, r * cell, cell, cell);
+              continue;
+            }
+
+            if (maze[r][c] === 1) {
+              ctx.fillStyle = "#241d2e";
+              ctx.fillRect(c * cell, r * cell, cell, cell);
+              ctx.strokeStyle = "rgba(235, 230, 223, 0.08)";
+              ctx.strokeRect(c * cell, r * cell, cell, cell);
+            } else {
+              ctx.fillStyle = "#110e16";
+              ctx.fillRect(c * cell, r * cell, cell, cell);
+            }
+          }
+        }
+
+        // Goal heart
+        ctx.fillStyle = "#9e2a55";
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("♥", gx * cell + cell / 2, gy * cell + cell / 2 + 1);
+
+        // Player marker
+        ctx.beginPath();
+        ctx.arc(px * cell + cell / 2, py * cell + cell / 2, cell * 0.32, 0, Math.PI * 2);
+        ctx.fillStyle = "#8a3ffc";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ebe6df";
+        ctx.stroke();
+      }
+
+      function movePlayer(dx, dy) {
+        if (state.l3MazeDone) return;
+        const nx = px + dx;
+        const ny = py + dy;
+        if (ny >= 0 && ny < rows && nx >= 0 && nx < cols && maze[ny][nx] === 0) {
+          px = nx;
+          py = ny;
+          drawMaze();
+          if (px === gx && py === gy) {
+            state.l3MazeDone = true;
+            drawMaze();
+            const added = addKarma(160);
+            showToast("Маршрут пройден! +" + added + " КП");
+            document.getElementById("mazeDoneBox").classList.remove("hidden");
+          }
+        }
+      }
+
+      const onKey = e => {
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { e.preventDefault(); movePlayer(0, -1); }
+        else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); movePlayer(0, 1); }
+        else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); movePlayer(-1, 0); }
+        else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); movePlayer(1, 0); }
+      };
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const onTouchStart = e => {
+        if (e.touches && e.touches[0]) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      };
+      const onTouchEnd = e => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+        if (Math.abs(dx) > Math.abs(dy)) movePlayer(dx > 0 ? 1 : -1, 0);
+        else movePlayer(0, dy > 0 ? 1 : -1);
+      };
+
+      window.addEventListener("keydown", onKey);
+      canvas.addEventListener("touchstart", onTouchStart, { passive: true });
+      canvas.addEventListener("touchend", onTouchEnd, { passive: true });
+
+      activeCleanup = () => {
+        window.removeEventListener("keydown", onKey);
+        canvas.removeEventListener("touchstart", onTouchStart);
+        canvas.removeEventListener("touchend", onTouchEnd);
+      };
+
+      app.querySelectorAll("button[data-dir]").forEach(btn => {
+        btn.onclick = () => {
+          const d = btn.getAttribute("data-dir");
+          if (d === "up") movePlayer(0, -1);
+          if (d === "down") movePlayer(0, 1);
+          if (d === "left") movePlayer(-1, 0);
+          if (d === "right") movePlayer(1, 0);
+        };
+      });
+
+      drawMaze();
+      document.getElementById("l3CompleteBtn").onclick = () => triggerBonusFrame("level3", "level4");
+    }
+
+    // =========================================================================
+    // ГЛАВА 4: BERLIN (Хронология фото + вопрос про поцелуи под Kid Cudi)
+    // =========================================================================
+    function renderLevel4(app) {
+      const photos = GAME_DATA.berlinPhotos;
+      if (state.l4PhotoOrder.length === 0) {
+        // Initial shuffled order
+        state.l4PhotoOrder = [photos[2], photos[0], photos[3], photos[1]];
+      }
+
+      if (state.l4Stage === 0) {
+        app.innerHTML =
+          '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+            renderChapterHeader("level4") +
+            '<div class="space-y-5">' +
+              '<div class="space-y-1">' +
+                '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">Испытание 1 из 2 - Хронология Берлина</div>' +
+                '<p class="text-sm text-[#9e968c]">Нажми на две карточки подряд, чтобы поменять их местами и выстроить события Берлина по порядку (от 1 до 4).</p>' +
+              '</div>' +
+
+              '<div id="berlinGrid" class="grid grid-cols-2 gap-3">' +
+                state.l4PhotoOrder.map((item, idx) => {
+                  const selected = state.l4SelectedSlot === idx;
+                  return (
+                    '<button type="button" data-idx="' + idx + '" ' +
+                      'class="rounded-2xl border p-3 text-left transition space-y-2.5 ' +
+                      (selected
+                        ? 'bg-[#8a3ffc]/25 border-[#8a3ffc] ring-2 ring-[#8a3ffc]/40'
+                        : 'bg-[#110e16] border-[#ebe6df]/15 hover:border-[#9e2a55]') + '">' +
+                      '<div class="flex items-center justify-between">' +
+                        '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#6b1d3a]/50 text-[#ebe6df]">#' + (idx + 1) + '</span>' +
+                        '<span class="text-[11px] text-[#9e968c]">' + (selected ? 'Выбрано' : 'Переставить') + '</span>' +
+                      '</div>' +
+                      '<div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#0b0a0d] border border-[#ebe6df]/10 flex items-center justify-center">' +
+                        (item.imgSrc
+                          ? '<img src="' + item.imgSrc + '" alt="' + item.title + '" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=\'<span class=\\\'text-xs text-[#9e968c] p-2 text-center\\\'>' + item.imgSrc + '</span>\'" />'
+                          : '<span class="font-tattoo text-2xl text-[#9e2a55]">0' + item.order + '</span>') +
+                      '</div>' +
+                      '<div class="text-xs sm:text-sm font-medium text-[#ebe6df] leading-snug">' + item.title + '</div>' +
+                    '</button>'
+                  );
+                }).join("") +
+              '</div>' +
+
+              '<button id="checkChronoBtn" type="button" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                'Проверить порядок' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        app.querySelectorAll("#berlinGrid button").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            if (state.l4SelectedSlot === null) {
+              state.l4SelectedSlot = idx;
+              renderLevel4(app);
+            } else if (state.l4SelectedSlot === idx) {
+              state.l4SelectedSlot = null;
+              renderLevel4(app);
+            } else {
+              const copy = [...state.l4PhotoOrder];
+              const tmp = copy[state.l4SelectedSlot];
+              copy[state.l4SelectedSlot] = copy[idx];
+              copy[idx] = tmp;
+              state.l4PhotoOrder = copy;
+              state.l4SelectedSlot = null;
+              renderLevel4(app);
+            }
+          };
+        });
+
+        document.getElementById("checkChronoBtn").onclick = () => {
+          const isRight = state.l4PhotoOrder.every((item, i) => item.order === i + 1);
+          if (isRight) {
+            state.l4ChronoSolved = true;
+            const added = addKarma(100);
+            showToast("Хронология собрана идеально! +" + added + " КП");
+            state.l4Stage = 1;
+            renderLevel4(app);
+          } else {
+            showToast("Порядок пока не совпадает - попробуй поменять карточки местами");
+          }
+        };
+        return;
+      }
+
+      // Stage 2: Question about kissing to Kid Cudi
+      const q = GAME_DATA.berlinCudiQuestion;
+      app.innerHTML =
+        '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+          renderChapterHeader("level4") +
+          '<div class="space-y-5">' +
+            '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">Испытание 2 из 2</div>' +
+            '<h3 class="text-lg sm:text-xl font-semibold text-[#ebe6df]">' + q.prompt + '</h3>' +
+
+            '<div id="cudiOpts" class="space-y-2.5">' +
+              q.options.map((opt, idx) =>
+                '<button type="button" data-idx="' + idx + '" class="btn-option w-full text-left px-4 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-between gap-3">' +
+                  '<span>' + opt.text + '</span>' +
+                  '<span class="text-xs text-[#9e968c] shrink-0">0' + (idx + 1) + '</span>' +
+                '</button>'
+              ).join("") +
+            '</div>' +
+
+            '<div id="cudiFeedback" class="hidden p-4 rounded-xl bg-[#110e16] border border-[#6b1d3a] text-sm text-[#ebe6df]"></div>' +
+
+            '<button id="l4CompleteBtn" type="button" class="hidden btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+              'Завершить главу 4' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      const btns = app.querySelectorAll("#cudiOpts button");
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.l4CudiAnswered) return;
+          state.l4CudiAnswered = true;
+          const idx = Number(btn.getAttribute("data-idx"));
+          const chosen = q.options[idx];
+
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (q.options[i].correct) b.classList.add("correct");
+            else if (i === idx) b.classList.add("wrong");
+          });
+
+          const fb = document.getElementById("cudiFeedback");
+          fb.classList.remove("hidden");
+          if (chosen.correct) {
+            const added = addKarma(100);
+            fb.textContent = "Да, тот самый момент под Kid Cudi! (+" + added + " КП)";
+          } else {
+            const added = addKarma(40);
+            fb.textContent = "Почти - правильный ответ отмечен фиолетовым! (+" + added + " КП)";
+          }
+          document.getElementById("l4CompleteBtn").classList.remove("hidden");
+        };
+      });
+
+      document.getElementById("l4CompleteBtn").onclick = () => triggerBonusFrame("level4", "level5");
+    }
+
+    // =========================================================================
+    // ГЛАВА 5: FUTURE PLANS (Обещания + 8-секторное Колесо Фортуны)
+    // =========================================================================
+    function renderLevel5(app) {
+      const promises = GAME_DATA.futurePromises;
+      const sectors = GAME_DATA.wheelSectors;
+      const chosenPromises = Object.keys(state.l5Promises).length;
+
+      app.innerHTML =
+        '<div class="tattoo-card rounded-3xl p-5 sm:p-8">' +
+          renderChapterHeader("level5") +
+          '<div class="space-y-8">' +
+            '<!-- Step 1: Promises Checklist -->' +
+            '<div class="space-y-3">' +
+              '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">Шаг 1 - Наши обещания</div>' +
+              '<p class="text-sm text-[#9e968c]">Выбери пункты, которые берём с собой в следующий год:</p>' +
+              '<div id="promiseList" class="space-y-2">' +
+                promises.map(p => {
+                  const active = !!state.l5Promises[p.id];
+                  return (
+                    '<button type="button" data-id="' + p.id + '" ' +
+                      'class="w-full text-left px-4 py-3 rounded-xl border transition flex items-center justify-between gap-3 ' +
+                      (active
+                        ? 'bg-[#8a3ffc]/20 border-[#8a3ffc] text-[#ebe6df]'
+                        : 'bg-[#110e16] border-[#ebe6df]/15 text-[#ebe6df]/90 hover:border-[#9e2a55]') + '">' +
+                      '<span class="text-sm">' + p.text + '</span>' +
+                      '<span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ' +
+                        (active ? 'bg-[#8a3ffc] text-white' : 'bg-[#6b1d3a]/40 text-[#ebe6df]') + '">' +
+                        (active ? 'Взято' : '+' + p.points + ' КП') +
+                      '</span>' +
+                    '</button>'
+                  );
+                }).join("") +
+              '</div>' +
+            '</div>' +
+
+            '<div class="tattoo-divider"></div>' +
+
+            '<!-- Step 2: 8-Segment SVG Wheel of Fortune -->' +
+            '<div class="space-y-4 text-center">' +
+              '<div class="text-xs uppercase tracking-widest text-[#8a3ffc] font-semibold">Шаг 2 - Колесо приключений</div>' +
+              '<p class="text-sm text-[#9e968c] max-w-md mx-auto">Крути колесо, чтобы узнать, какое совместное приключение ждёт нас следующим!</p>' +
+
+              '<div class="relative w-[310px] h-[310px] sm:w-[390px] sm:h-[390px] mx-auto">' +
+                '<!-- Top Pointer -->' +
+                '<div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-[#ebe6df] drop-shadow-lg"></div>' +
+                '<div id="wheelSpinner" class="w-full h-full rounded-full border-2 border-[#ebe6df]/30 shadow-2xl overflow-hidden" style="transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.22, 1);">' +
+                  buildWheelSvg(sectors) +
+                '</div>' +
+              '</div>' +
+
+              '<div id="wheelWinBox" class="' + (state.l5WheelResult ? "" : "hidden") + ' p-4 rounded-2xl bg-[#110e16] border border-[#8a3ffc]/60 max-w-md mx-auto space-y-1">' +
+                '<div class="text-xs uppercase tracking-widest text-[#8a3ffc]">Выпал маршрут</div>' +
+                '<div id="wheelWinText" class="font-tattoo text-2xl font-bold text-[#ebe6df]">' + (state.l5WheelResult || "") + '</div>' +
+              '</div>' +
+
+              '<div class="max-w-md mx-auto space-y-3">' +
+                '<button id="spinWheelBtn" type="button" ' + (state.l5WheelSpun ? "disabled" : "") + ' class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                  (state.l5WheelSpun ? "Колесо уже прокручено" : "Крутить колесо фортуны") +
+                '</button>' +
+
+                '<button id="l5CompleteBtn" type="button" ' + (!(state.l5WheelSpun && chosenPromises > 0) ? "disabled" : "") + ' class="btn-option w-full py-3.5 rounded-xl font-semibold text-sm">' +
+                  (!(state.l5WheelSpun && chosenPromises > 0)
+                    ? "Выбери хотя бы 1 обещание и крутани колесо"
+                    : "Завершить главу 5 и открыть магазин") +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      app.querySelectorAll("#promiseList button").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-id");
+          const p = promises.find(x => x.id === id);
+          if (!p || state.l5Promises[id]) return;
+          state.l5Promises[id] = true;
+          const added = addKarma(p.points);
+          showToast("Добавлено в планы! +" + added + " КП");
+          renderLevel5(app);
+        };
+      });
+
+      const spinBtn = document.getElementById("spinWheelBtn");
+      spinBtn.onclick = () => {
+        if (state.l5WheelSpun) return;
+        spinBtn.disabled = true;
+
+        const targetIdx = Math.floor(Math.random() * sectors.length);
+        const segDeg = 360 / sectors.length;
+        // Segment i center in SVG coordinates starts at -90 deg (top)
+        const targetCenterDeg = targetIdx * segDeg + segDeg / 2;
+        const stopAngle = 360 * 6 + (360 - targetCenterDeg);
+
+        const spinner = document.getElementById("wheelSpinner");
+        spinner.style.transform = "rotate(" + stopAngle + "deg)";
+
+        setTimeout(() => {
+          state.l5WheelSpun = true;
+          const won = sectors[targetIdx];
+          const added = addKarma(180);
+          state.l5WheelResult = won.label + " (+" + added + " КП)";
+          document.getElementById("wheelWinText").textContent = state.l5WheelResult;
+          document.getElementById("wheelWinBox").classList.remove("hidden");
+          showToast("Выпало: " + won.label);
+
+          const doneBtn = document.getElementById("l5CompleteBtn");
+          if (Object.keys(state.l5Promises).length > 0) {
+            doneBtn.disabled = false;
+            doneBtn.textContent = "Завершить главу 5 и открыть магазин";
+          }
+        }, 3900);
+      };
+
+      document.getElementById("l5CompleteBtn").onclick = () => {
+        if (state.l5WheelSpun && Object.keys(state.l5Promises).length > 0) {
+          triggerBonusFrame("level5", "shop");
+        }
+      };
+    }
+
+    function buildWheelSvg(sectors) {
+      const size = 400;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = 196;
+      const count = sectors.length;
+      const step = (Math.PI * 2) / count;
+
+      let paths = "";
+      sectors.forEach((sec, i) => {
+        const a0 = -Math.PI / 2 + i * step;
+        const a1 = a0 + step;
+        const x0 = cx + r * Math.cos(a0);
+        const y0 = cy + r * Math.sin(a0);
+        const x1 = cx + r * Math.cos(a1);
+        const y1 = cy + r * Math.sin(a1);
+
+        const midDeg = -90 + (i + 0.5) * (360 / count);
+        const lines = wrapWheelText(sec.label, 18);
+
+        const tspans = lines.map((line, lineIdx) => {
+          const dy = lineIdx === 0 ? (-(lines.length - 1) * 5.2) : 11;
+          return '<tspan x="' + (r - 16) + '" dy="' + dy + '">' + line + '</tspan>';
+        }).join("");
+
+        paths +=
+          '<path d="M ' + cx + ' ' + cy + ' L ' + x0.toFixed(2) + ' ' + y0.toFixed(2) +
+          ' A ' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" ' +
+          'fill="' + sec.color + '" stroke="rgba(235,230,223,0.28)" stroke-width="1.5" />' +
+          '<g transform="translate(' + cx + ',' + cy + ') rotate(' + midDeg + ')">' +
+            '<text text-anchor="end" fill="#ebe6df" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">' +
+              tspans +
+            '</text>' +
+          '</g>';
+      });
+
+      return (
+        '<svg viewBox="0 0 ' + size + ' ' + size + '" class="w-full h-full block">' +
+          paths +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="22" fill="#0b0a0d" stroke="#ebe6df" stroke-width="2" />' +
+          '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="#ebe6df" font-size="14">✦</text>' +
+        '</svg>'
+      );
+    }
+
+    function wrapWheelText(text, maxChars) {
+      const words = text.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= maxChars) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    // =========================================================================
+    // ЭКРАН 6: СЕКРЕТНЫЙ МАГАЗИН ПОДАРКОВ
+    // =========================================================================
+    function renderShop(app) {
+      const items = GAME_DATA.shopItems;
+      const spent = items.reduce((sum, it) => sum + (state.claimedGifts[it.id] ? it.price : 0), 0);
+      const remaining = Math.max(0, state.karma - spent);
+      const claimedList = items.filter(it => !!state.claimedGifts[it.id]);
+
+      app.innerHTML =
+        '<div class="space-y-6">' +
+          '<div class="tattoo-card rounded-3xl p-5 sm:p-8 space-y-3">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div>' +
+                '<div class="text-xs uppercase tracking-[0.22em] text-[#9e2a55] font-semibold">Финал истории</div>' +
+                '<h2 class="font-tattoo text-3xl sm:text-4xl font-bold text-[#ebe6df]">Секретный магазин</h2>' +
+              '</div>' +
+              '<div class="px-4 py-2.5 rounded-2xl bg-[#110e16] border border-[#8a3ffc]/60 text-right shrink-0">' +
+                '<div class="text-[11px] uppercase tracking-wider text-[#9e968c]">Остаток баланса</div>' +
+                '<div class="text-lg font-bold text-[#ebe6df] tabular-nums">' + remaining + ' / ' + MAX_KARMA + ' КП</div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="text-sm text-[#9e968c]">Обменяй заработанные карма-пойнты на призы и сертификаты. Всё, что ты выберешь, войдёт в финальный чек!</p>' +
+          '</div>' +
+
+          '<div id="shopItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+            items.map(it => {
+              const selected = !!state.claimedGifts[it.id];
+              const canBuy = remaining >= it.price || selected;
+              return (
+                '<div class="tattoo-card rounded-2xl p-5 flex flex-col justify-between gap-4 border ' +
+                  (selected ? 'border-[#8a3ffc] shadow-[0_0_24px_rgba(138,63,252,0.22)]' : 'border-[#ebe6df]/12') + '">' +
+                  '<div class="space-y-2">' +
+                    '<div class="flex items-start justify-between gap-3">' +
+                      '<h3 class="font-tattoo text-2xl font-bold text-[#ebe6df] leading-tight">' + it.title + '</h3>' +
+                      '<span class="px-3 py-1 rounded-full bg-[#6b1d3a]/45 border border-[#9e2a55] text-xs font-bold text-[#ebe6df] shrink-0">' +
+                        it.price + ' КП' +
+                      '</span>' +
+                    '</div>' +
+                    '<p class="text-sm text-[#9e968c] leading-relaxed">' + it.desc + '</p>' +
+                  '</div>' +
+
+                  '<button type="button" data-id="' + it.id + '" ' + (!canBuy ? "disabled" : "") + ' ' +
+                    'class="w-full py-3 rounded-xl font-semibold text-sm transition ' +
+                    (selected ? 'bg-[#8a3ffc] text-white' : 'btn-primary') + '">' +
+                    (selected ? 'Выбрано - отменить' : (canBuy ? 'Забрать приз' : 'Недостаточно КП')) +
+                  '</button>' +
+                '</div>'
+              );
+            }).join("") +
+          '</div>' +
+
+          '<!-- Final Claimed Gifts Receipt -->' +
+          '<div class="tattoo-card rounded-3xl p-5 sm:p-8 space-y-4 border border-[#6b1d3a]">' +
+            '<h3 class="font-tattoo text-2xl sm:text-3xl font-bold text-[#ebe6df]">Чек выбранных призов</h3>' +
+            (claimedList.length === 0
+              ? '<p class="text-sm text-[#9e968c]">Пока ни один приз не выбран - отметь карточки выше.</p>'
+              : '<ul class="space-y-2">' +
+                  claimedList.map(g =>
+                    '<li class="flex items-center justify-between text-sm py-2 border-b border-[#ebe6df]/10">' +
+                      '<span class="text-[#ebe6df]">✦ ' + g.title + '</span>' +
+                      '<span class="text-[#8a3ffc] font-semibold">' + g.price + ' КП</span>' +
+                    '</li>'
+                  ).join("") +
+                '</ul>') +
+            '<div class="flex flex-col sm:flex-row gap-3 pt-2">' +
+              '<button id="copyReceiptBtn" type="button" ' + (claimedList.length === 0 ? "disabled" : "") + ' class="btn-primary flex-1 py-3.5 rounded-xl font-semibold text-sm">' +
+                'Скопировать чек призов' +
+              '</button>' +
+              '<button id="resetAllBtn" type="button" class="btn-option px-5 py-3.5 rounded-xl text-sm text-[#9e968c]">' +
+                'Начать заново' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      app.querySelectorAll("#shopItemsGrid button").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute("data-id");
+          const item = items.find(x => x.id === id);
+          if (!item) return;
+          if (state.claimedGifts[id]) {
+            delete state.claimedGifts[id];
+          } else if (remaining >= item.price) {
+            state.claimedGifts[id] = true;
+            showToast("Приз добавлен в чек: " + item.title);
+          }
+          renderShop(app);
+        };
+      });
+
+      document.getElementById("copyReceiptBtn").onclick = () => {
+        const text = [
+          "Happy Birthday, Ilya - Мой чек из секретного магазина (" + spent + " / " + state.karma + " КП):",
+          ...claimedList.map(g => "- " + g.title + " (" + g.price + " КП)")
+        ].join("\n");
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Чек скопирован - теперь можешь отправить его мне!");
+        } catch (err) {
+          showToast("Не удалось скопировать автоматически");
+        }
+        document.body.removeChild(ta);
+      };
+
+      document.getElementById("resetAllBtn").onclick = () => {
+        state.karma = 0;
+        state.completed = {};
+        state.l1Stage = 0;
+        state.l1Answered = false;
+        state.l1MouthDone = false;
+        state.l2RoofStep = 0;
+        state.l2StepAnswered = false;
+        state.l2FoundItems = {};
+        state.l3MazeDone = false;
+        state.l4Stage = 0;
+        state.l4PhotoOrder = [];
+        state.l4SelectedSlot = null;
+        state.l4ChronoSolved = false;
+        state.l4CudiAnswered = false;
+        state.l5Promises = {};
+        state.l5WheelSpun = false;
+        state.l5WheelResult = null;
+        state.claimedGifts = {};
+        navigate("welcome");
+      };
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (!app) return;
+      if (state.screen === "welcome") renderWelcome(app);
+      else if (state.screen === "level1") renderLevel1(app);
+      else if (state.screen === "level2") renderLevel2(app);
+      else if (state.screen === "level3") renderLevel3(app);
+      else if (state.screen === "level4") renderLevel4(app);
+      else if (state.screen === "level5") renderLevel5(app);
+      else if (state.screen === "shop") renderShop(app);
+    }
+
+    // =========================================================================
+    // БЛОК ДЛЯ САМОСТОЯТЕЛЬНОГО РЕДАКТИРОВАНИЯ: GAME_DATA
+    // Меняй тексты и пути к картинкам внутри кавычек "..."
+    // =========================================================================
+    const GAME_DATA = {
+      // 1. Главная картинка на стартовом экране (положи файл рядом с index.html и укажи имя)
+      welcomeBgSrc: "",
+
+      // 2. Текстики под заголовком каждой главы (впиши свой текст между кавычками)
+      chapterSubtitles: {
+        level1: "",
+        level2: "",
+        level3: "",
+        level4: "",
+        level5: ""
+      },
+
+      // 3. Бонусные комикс-кадры после прохождения каждой главы
+      // imgSrc - путь к файлу картинки, caption - подпись под кадром
+      chapterBonusFrames: {
+        level1: {
+          imgSrc: "",
+          caption: "Бонусный кадр - Beginning: с первого вопроса началось самое интересное."
+        },
+        level2: {
+          imgSrc: "",
+          caption: "Бонусный кадр - Podol: крыши, подъезды и наш уютный Подол."
+        },
+        level3: {
+          imgSrc: "",
+          caption: "Бонусный кадр - Distance: любые расстояния преодолимы."
+        },
+        level4: {
+          imgSrc: "",
+          caption: "Бонусный кадр - Berlin: ночные огни и поцелуи под Kid Cudi."
+        },
+        level5: {
+          imgSrc: "",
+          caption: "Бонусный кадр - Future Plans: впереди ещё больше общих точек на карте."
+        }
+      },
+
+      chapters: [
+        { id: "level1", num: 1, title: "Beginning" },
+        { id: "level2", num: 2, title: "Podol" },
+        { id: "level3", num: 3, title: "Distance" },
+        { id: "level4", num: 4, title: "Berlin" },
+        { id: "level5", num: 5, title: "Future Plans" }
+      ],
+
+      // Глава 1: Первый вопрос
+      level1Question: {
+        prompt: "Какой самый первый вопрос я задала тебе?",
+        options: [
+          { text: "Как давно ты делаешь татуировки?", correct: false },
+          { text: "Сколько сексуальных партнёров у тебя было?", correct: true },
+          { text: "Какой твой любимый цвет?", correct: false },
+          { text: "Спал ли ты когда-нибудь с трансами?", correct: false },
+          { text: "Веришь ли ты в любовь с первого взгляда?", correct: false }
+        ]
+      },
+
+      // Глава 2: Штурм крыши (3 шага)
+      level2RoofSteps: [
+        {
+          prompt: "Своя крыша закрыта - что делаешь?",
+          options: [
+            { text: "Вернуться домой", correct: false },
+            { text: "Пойти гулять по улице", correct: false },
+            { text: "Расстроиться и поссориться", correct: false },
+            { text: "Начать поиск другой крыши", correct: true }
+          ],
+          correctNote: "Верно - не сдаёмся и сразу ищем другую крышу!",
+          wrongNote: "Неа - мы не сдались и пошли искать другую крышу!"
+        },
+        {
+          prompt: "Подходим ко второму подъезду - что происходит дальше?",
+          options: [
+            { text: "Встреча со злым дворником", correct: false },
+            { text: "Передумать и пойти в гей-клуб", correct: false },
+            { text: "Быть удачливыми и найти дверь открытой", correct: true },
+            { text: "Встретить Владика по пути и пойти пить чай", correct: false }
+          ],
+          correctNote: "Удача на нашей стороне - дверь оказалась открытой!",
+          wrongNote: "Нам повезло куда больше - мы нашли дверь открытой!"
+        },
+        {
+          prompt: "Последнее препятствие перед самой крышей - дверь на чердак заперта. Твои действия?",
+          options: [
+            { text: "Тихо развернуться и уйти вниз", correct: false },
+            { text: "Выбить дверь ногой", correct: true },
+            { text: "Сесть на ступеньках и ждать утра", correct: false }
+          ],
+          correctNote: "Легендарный штурм завершён - мы на крыше!",
+          wrongNote: "Решительность победила - дверь была выбита ногой!"
+        }
+      ],
+
+      // Глава 2: 18 иконок для поиска 6 предметов (без текстовых подписей)
+      level2Items: [
+        { id: "it1", icon: "balance", target: true },
+        { id: "it2", icon: "hammer", target: false },
+        { id: "it3", icon: "book", target: true },
+        { id: "it4", icon: "umbrella", target: false },
+        { id: "it5", icon: "food", target: true },
+        { id: "it6", icon: "cactus", target: false },
+        { id: "it7", icon: "tea", target: true },
+        { id: "it8", icon: "alarm", target: false },
+        { id: "it9", icon: "shibari", target: true },
+        { id: "it10", icon: "dumbbell", target: false },
+        { id: "it11", icon: "camera", target: true },
+        { id: "it12", icon: "scissors", target: false },
+        { id: "it13", icon: "wrench", target: false },
+        { id: "it14", icon: "tv", target: false },
+        { id: "it15", icon: "broom", target: false },
+        { id: "it16", icon: "sock", target: false },
+        { id: "it17", icon: "fryingpan", target: false },
+        { id: "it18", icon: "anchor", target: false }
+      ],
+
+      // Глава 4: Фотографии Берлина (4 карточки в правильном порядке order: 1..4)
+      berlinPhotos: [
+        { order: 1, title: "Долгожданная встреча на вокзале Берлина", imgSrc: "" },
+        { order: 2, title: "Ночные прогулки и первые тату-разговоры в городе", imgSrc: "" },
+        { order: 3, title: "Утренний кофе и поиски идеальных кадров", imgSrc: "" },
+        { order: 4, title: "Вечерний закат и музыка перед расставанием", imgSrc: "" }
+      ],
+
+      // Глава 4: Вопрос про поцелуи под Kid Cudi
+      berlinCudiQuestion: {
+        prompt: "Что сделало тот наш берлинский момент под треки Kid Cudi особенным?",
+        options: [
+          { text: "Мы случайно перепутали поезд и уехали в другой район", correct: false },
+          { text: "Бесконечные поцелуи, от которых весь остальной мир просто исчез", correct: true },
+          { text: "Мы весь вечер спорили о том, какой шрифт лучше для эскиза", correct: false },
+          { text: "У нас сели телефоны и мы искали розетку в метро", correct: false }
+        ]
+      },
+
+      // Глава 5: Обещания
+      futurePromises: [
+        { id: "pr1", text: "Всегда находить время для спонтанных побегов вдвоём", points: 40 },
+        { id: "pr2", text: "Делать друг другу массаж после долгих прогулок", points: 40 },
+        { id: "pr3", text: "Не бояться менять города и пробовать новое", points: 40 },
+        { id: "pr4", text: "Сохранять нашу лёгкость, юмор и страсть в любой точке мира", points: 40 }
+      ],
+
+      // Глава 5: 8 секторов Колеса фортуны
+      wheelSectors: [
+        { label: "Пожить в Дананге", color: "#6b1d3a" },
+        { label: "Поехать в Грецию", color: "#361c4d" },
+        { label: "Ирландия и тату-студия", color: "#7d2244" },
+        { label: "Путешествовать по Европе, делать пет-вотчинг и снимать видео", color: "#4a246b" },
+        { label: "Засесть в Аликанте", color: "#54162d" },
+        { label: "Гранада на Новый год", color: "#2b163d" },
+        { label: "Бали и своя вилла", color: "#6b1d3a" },
+        { label: "Тыкнуть с закрытыми глазами в глобус и полететь туда", color: "#5b2a86" }
+      ],
+
+      // Финальный секретный магазин подарков
+      shopItems: [
+        {
+          id: "gift_dinner",
+          title: "Ужин в любимом месте",
+          desc: "Любое заведение на твой выбор - вечер только для нас двоих.",
+          price: 200
+        },
+        {
+          id: "gift_massage",
+          title: "Вечер полного релакса и массажа",
+          desc: "Тёплое масло, спокойная музыка и забота с головы до пят.",
+          price: 250
+        },
+        {
+          id: "gift_freeday",
+          title: "День без бытовых дел и забот",
+          desc: "Полное освобождение от рутины, готовки и любых поручений.",
+          price: 300
+        },
+        {
+          id: "gift_jewelry",
+          title: "Украшение ручной работы от меня",
+          desc: "Уникальный талисман, сделанный моими руками специально для тебя.",
+          price: 350
+        },
+        {
+          id: "gift_spa",
+          title: "Спа-день в Аликанте - La Marina",
+          desc: "Термальные бассейны, отдых у моря и полная перезагрузка вдвоём.",
+          price: 450
+        },
+        {
+          id: "gift_portaventura",
+          title: "Поездка в PortAventura",
+          desc: "Целый день американских горок и приключений в Испании.",
+          price: 550
+        }
+      ]
+    };
+
+    document.getElementById("hudHomeBtn").onclick = () => navigate("welcome");
+    updateHud();
+    render();
+  </script>
+</body>
+</html>
